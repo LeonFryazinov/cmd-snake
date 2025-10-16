@@ -60,7 +60,7 @@ class game():
                 if not (pot_coord in self.snake_pos or pot_coord in self.apple_pos):
                     
                     break
-                elif len(self.snake_pos) >= 59:
+                elif len(self.snake_pos) >= 60:
                     pot_coord = None
                     break
             
@@ -69,6 +69,11 @@ class game():
                 self.apple_pos.append(pot_coord)
             
 
+
+    def check_win(self):
+        if len(self.snake_pos) >= 64:
+            return True
+        return False
 
 
     def move_snake(self,dir):
@@ -183,6 +188,9 @@ while True:
         #print("reset")
         new_game.move_snake(direction)
         sum_time = 0
+        if new_game.check_win():
+            
+            break
     if not new_game.running:
         print("closed")
         break
